@@ -1,9 +1,10 @@
 /* ───────────────────────────────────────────────────────────────────────────
    Insty — first-launch onboarding
 
-   A short story: one paid feature per page, each shown as a small moment
-   from Instagram that plays on its own, then a page about privacy and into
-   the app. The pages are listed in PAGES below; their words come from i18n.js.
+   A short story: first the user picks what they came for, then one paid
+   feature per page (their pick first), each shown as a small moment from
+   Instagram that plays on its own, then a page about privacy and into the
+   app. The pages are listed in PAGES below; their words come from i18n.js.
 
    Query parameters (all optional)
      lang=en|tr|de|id|es|pt|ar|fr|ms|hi|af   language; falls back to the
@@ -37,7 +38,20 @@
   //   premium   shows the small "Premium" badge above the title
   //   note      the line under the button while this page is on screen
 
+  // "What brings you here?" — a choice the user makes is a story they want to
+  // finish. Their pick moves its feature page to the front (GOAL_SCENE).
+  var GOAL_PAGE = { scene: 'goal', title: 'ob_goal_title', desc: 'ob_goal_desc', note: 'local' };
+  var GOALS = [
+    // [id, icon, label, the scene of the page it brings forward]
+    ['save', 'download', 'g_save', 'download'],
+    ['ghost', 'ghost', 'g_ghost', 'ghost'],
+    ['unsent', 'restore', 'g_unsent', 'unsent'],
+    ['create', 'sparkle', 'g_create', 'caption'],
+  ];
+  var goal = null;
+
   var FULL = [
+    GOAL_PAGE,
     { scene: 'download', title: 'ob_download_title', desc: 'ob_download_desc', premium: true, note: 'local' },
     { scene: 'ghost', title: 'ob_ghost_title', desc: 'ob_ghost_desc', premium: true, note: 'local' },
     { scene: 'unsent', title: 'ob_unsent_title', desc: 'ob_unsent_desc', premium: true, note: 'local' },
@@ -105,9 +119,12 @@
     return escapeHtml(t(id, vars));
   }
 
-  /** A title, with its *starred* words in the brand gradient. */
+  /**
+   * A title, with its *starred* words in the brand gradient, on a highlighter
+   * stroke drawn once as the page arrives (.mk in style.css).
+   */
   function title(id) {
-    return text(id).replace(/\*([^*]+)\*/g, '<span class="hl">$1</span>');
+    return text(id).replace(/\*([^*]+)\*/g, '<span class="mk"><span class="hl">$1</span></span>');
   }
 
   // ── Icons: line icons on a 24×24 grid ────────────────────────────────────
@@ -150,7 +167,7 @@
   // more than once. After its last beat it starts again.
 
   var BEAT = 1300;
-  var BEATS = { download: 4, ghost: 5, unsent: 5, caption: 4, templates: 3, editor: 4, trust: 1, trust_lite: 1 };
+  var BEATS = { goal: 1, download: 4, ghost: 5, unsent: 5, caption: 4, templates: 3, editor: 4, trust: 1, trust_lite: 1 };
 
   /** Two labels in one place: `a` until beat `on`, then `b`. */
   function swap(a, b, on, extraClass) {
@@ -294,6 +311,24 @@
       );
     },
 
+    // The goal picker: four answers, the picked one ticked.
+    goal: function () {
+      return (
+        '<div class="goals" role="radiogroup">' +
+        GOALS.map(function (g) {
+          var picked = goal === g[0];
+          return (
+            '<button type="button" class="goal' + (picked ? ' is-picked' : '') + '" role="radio" aria-checked="' + picked + '" data-goal="' + g[0] + '">' +
+            '<span class="promise__icon">' + icon(g[1]) + '</span>' +
+            '<span class="goal__text">' + text(g[2]) + '</span>' +
+            '<span class="goal__check">' + icon('check') + '</span>' +
+            '</button>'
+          );
+        }).join('') +
+        '</div>'
+      );
+    },
+
     // The promise. Every line is true of the app — keep it that way.
     trust: function () {
       return (
@@ -403,15 +438,45 @@
     return (
       '<li class="page' + (i === 0 ? ' is-active' : '') + '" aria-roledescription="slide" aria-label="' + (i + 1) + ' / ' + PAGES.length + '">' +
       '<div class="page__inner">' +
-      '<div class="stage" aria-hidden="true">' + scene(page.scene) + '</div>' +
+      // The goal picker is the one stage that is tapped, so it stays readable.
+      '<div class="stage"' + (page.scene === 'goal' ? '' : ' aria-hidden="true"') + '>' + scene(page.scene) + '</div>' +
       '<div class="words">' +
+      '<span class="badges">' +
       '<span class="badge' + (page.premium ? '' : ' is-placeholder') + '"' + (page.premium ? '' : ' aria-hidden="true"') + '>' + icon('crown', 'icon--fill') + text('premium') + '</span>' +
+      (isPicked(page) ? '<span class="pick">' + icon('check') + text('g_pick') + '</span>' : '') +
+      '</span>' +
       '<h1 class="title">' + title(page.title) + '</h1>' +
       '<p class="subtitle">' + text(page.desc) + '</p>' +
       '</div>' +
       '</div>' +
       '</li>'
     );
+  }
+
+  /** Whether this is the feature page the user picked on the first page. */
+  function isPicked(page) {
+    for (var i = 0; i < GOALS.length; i++) if (GOALS[i][0] === goal) return GOALS[i][3] === page.scene;
+    return false;
+  }
+
+  /** The user's pick: their feature goes first, and the story moves on to it. */
+  function pickGoal(id) {
+    if (goal === id) {
+      showPage(1);
+      return;
+    }
+    goal = id;
+    var first = null;
+    for (var i = 0; i < GOALS.length; i++) if (GOALS[i][0] === id) first = GOALS[i][3];
+    var features = FULL.slice(1, -1);
+    var chosen = features.filter(function (p) { return p.scene === first; });
+    var others = features.filter(function (p) { return p.scene !== first; });
+    FULL = [GOAL_PAGE].concat(chosen, others, FULL.slice(-1));
+    PAGES = FULL;
+    build();
+    Bridge.post({ type: 'goal', goal: id });
+    // A beat to see the tick land, then on to the page they asked for.
+    setTimeout(function () { showPage(1); }, reducedMotion ? 0 : 380);
   }
 
   var NOTES = {
@@ -495,6 +560,10 @@
     for (var j = 0; j < all.length; j++) all[j].classList.toggle('is-active', j === index);
     counter.textContent = index + 1 + ' / ' + PAGES.length;
     ctaLabel.textContent = isLast() ? t('get_started') : t('continue');
+    // On the goal picker the button waits for an answer.
+    var waiting = PAGES[index].scene === 'goal' && !goal;
+    cta.classList.toggle('is-waiting', waiting);
+    cta.setAttribute('aria-disabled', String(waiting));
     var note = NOTES[PAGES[index].note];
     footnote.innerHTML = note ? note() : '';
 
@@ -539,12 +608,27 @@
   function finish() {
     // A page that reports itself last is what the app logs as completed.
     Bridge.post({ type: 'page', index: index + 1, last: true, total: PAGES.length });
-    Bridge.post({ type: 'finish', reason: 'cta' });
+    Bridge.post({ type: 'finish', reason: 'cta', goal: goal });
     // In a browser there is no app to hand over to: start the story again.
     if (!Bridge.inApp) showPage(0);
   }
 
+  track.addEventListener('click', function (event) {
+    var button = event.target.closest && event.target.closest('[data-goal]');
+    if (button) pickGoal(button.getAttribute('data-goal'));
+  });
+
   cta.addEventListener('click', function () {
+    if (PAGES[index].scene === 'goal' && !goal) {
+      // Nudge towards the answers rather than skip them silently.
+      var goals = track.querySelector('.goals');
+      if (goals && !reducedMotion) {
+        goals.classList.remove('is-nudged');
+        void goals.offsetWidth;
+        goals.classList.add('is-nudged');
+      }
+      return;
+    }
     if (isLast()) finish();
     else showPage(index + 1);
   });
@@ -572,7 +656,7 @@
     },
     setTheme: applyTheme,
     getState: function () {
-      return { index: index, total: PAGES.length, full: full, lang: lang };
+      return { index: index, total: PAGES.length, full: full, lang: lang, goal: goal };
     },
   };
 
