@@ -438,8 +438,6 @@
     return (
       '<li class="page' + (i === 0 ? ' is-active' : '') + '" aria-roledescription="slide" aria-label="' + (i + 1) + ' / ' + PAGES.length + '">' +
       '<div class="page__inner">' +
-      // The goal picker is the one stage that is tapped, so it stays readable.
-      '<div class="stage"' + (page.scene === 'goal' ? '' : ' aria-hidden="true"') + '>' + scene(page.scene) + '</div>' +
       '<div class="words">' +
       '<span class="badges">' +
       '<span class="badge' + (page.premium ? '' : ' is-placeholder') + '"' + (page.premium ? '' : ' aria-hidden="true"') + '>' + icon('crown', 'icon--fill') + text('premium') + '</span>' +
@@ -448,6 +446,9 @@
       '<h1 class="title">' + title(page.title) + '</h1>' +
       '<p class="subtitle">' + text(page.desc) + '</p>' +
       '</div>' +
+      // The picture sits between the words and the button, so the page reads
+      // top-down. The goal picker is the one stage that is tapped, so it stays readable.
+      '<div class="stage"' + (page.scene === 'goal' ? '' : ' aria-hidden="true"') + '>' + scene(page.scene) + '</div>' +
       '</div>' +
       '</li>'
     );
