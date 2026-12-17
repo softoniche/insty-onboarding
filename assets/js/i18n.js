@@ -19,48 +19,7 @@ window.GUIDE_I18N = {
     en: 'Start for free', tr: 'Ücretsiz başla', de: 'Kostenlos starten', id: 'Mulai gratis', es: 'Empezar gratis', pt: 'Começar grátis',
     ar: 'ابدأ مجانًا', fr: 'Commencer gratuitement', ms: 'Mula percuma', hi: 'मुफ़्त में शुरू करें', af: 'Begin gratis',
   },
-  premium: {
-    en: 'Premium', tr: 'Premium', de: 'Premium', id: 'Premium', es: 'Premium', pt: 'Premium',
-    ar: 'بريميوم', fr: 'Premium', ms: 'Premium', hi: 'प्रीमियम', af: 'Premium',
-  },
 
-  // ── The goal picker (first page) ──
-  ob_goal_title: {
-    en: 'What brings you to *{app}*?', tr: '*{app}* ile ne yapmak istersin?', de: 'Was willst du mit *{app}* machen?',
-    id: 'Apa yang ingin kamu lakukan dengan *{app}*?', es: '¿Qué quieres hacer con *{app}*?', pt: 'O que você quer fazer com o *{app}*?',
-    ar: 'ما الذي جاء بك إلى *{app}*؟', fr: 'Que veux-tu faire avec *{app}* ?', ms: 'Apa yang anda mahu buat dengan *{app}*?',
-    hi: '*{app}* से आप क्या करना चाहते हैं?', af: 'Wat wil jy met *{app}* doen?',
-  },
-  ob_goal_desc: {
-    en: 'Pick one — we’ll show you that first.', tr: 'Birini seç — önce onu gösterelim.', de: 'Wähle eins – das zeigen wir dir zuerst.',
-    id: 'Pilih satu — kami tunjukkan itu dulu.', es: 'Elige una y te la mostramos primero.', pt: 'Escolha uma — mostramos ela primeiro.',
-    ar: 'اختر واحدًا — وسنعرضه لك أولًا.', fr: 'Choisis-en un — on te le montre en premier.', ms: 'Pilih satu — kami tunjukkan itu dahulu.',
-    hi: 'एक चुनें — हम पहले वही दिखाएंगे।', af: 'Kies een — ons wys jou dit eerste.',
-  },
-  g_save: {
-    en: 'Save Reels & Stories', tr: 'Reels ve hikâye kaydet', de: 'Reels & Storys speichern', id: 'Simpan Reels & Story',
-    es: 'Guardar Reels e historias', pt: 'Salvar Reels e Stories', ar: 'حفظ الريلز والقصص', fr: 'Enregistrer Reels et stories',
-    ms: 'Simpan Reels & Story', hi: 'Reels और Stories सेव करें', af: 'Stoor Reels en Stories',
-  },
-  g_ghost: {
-    en: 'Watch stories unseen', tr: 'Hikâyeleri görünmeden izle', de: 'Storys unsichtbar ansehen', id: 'Tonton story tanpa ketahuan',
-    es: 'Ver historias sin ser visto', pt: 'Ver stories sem ser visto', ar: 'مشاهدة القصص دون أن يراك أحد', fr: 'Voir les stories incognito',
-    ms: 'Tonton story tanpa dikesan', hi: 'बिना दिखे Stories देखें', af: 'Kyk stories onsigbaar',
-  },
-  g_unsent: {
-    en: 'See unsent messages', tr: 'Geri alınan mesajları gör', de: 'Zurückgezogene Nachrichten sehen', id: 'Lihat pesan yang ditarik',
-    es: 'Ver mensajes anulados', pt: 'Ver mensagens canceladas', ar: 'رؤية الرسائل الملغاة', fr: 'Voir les messages retirés',
-    ms: 'Lihat mesej ditarik balik', hi: 'अनसेंड मैसेज देखें', af: 'Sien teruggetrekte boodskappe',
-  },
-  g_create: {
-    en: 'Make better posts', tr: 'Daha iyi gönderiler hazırla', de: 'Bessere Beiträge erstellen', id: 'Bikin postingan lebih keren',
-    es: 'Crear mejores publicaciones', pt: 'Criar posts melhores', ar: 'إنشاء منشورات أفضل', fr: 'Créer de meilleures publications',
-    ms: 'Hasilkan siaran lebih baik', hi: 'बेहतर पोस्ट बनाएं', af: 'Maak beter plasings',
-  },
-  g_pick: {
-    en: 'Your pick', tr: 'Senin seçimin', de: 'Deine Wahl', id: 'Pilihanmu', es: 'Tu elección', pt: 'Sua escolha', ar: 'اختيارك', fr: 'Ton choix',
-    ms: 'Pilihan anda', hi: 'आपकी पसंद', af: 'Jou keuse',
-  },
   // ── The pages ──
   ob_download_title: {
     en: '*Never lose* a Reel you love', tr: 'Sevdiğin Reels’leri *asla kaybetme*', de: 'Nie wieder ein Lieblings-Reel *verlieren*',
@@ -69,36 +28,22 @@ window.GUIDE_I18N = {
     hi: 'पसंदीदा Reel *कभी न खोएं*', af: 'Jou gunsteling-Reels, *nooit weer verlore*',
   },
   ob_download_desc: {
-    en: 'Stories vanish in 24 hours. Save Stories, Reels and Posts in HD, straight to your gallery.',
-    tr: 'Hikâyeler 24 saatte kaybolur. Hikâye, Reels ve gönderileri HD olarak doğrudan galerine kaydet.',
-    de: 'Storys verschwinden nach 24 Stunden. Speichere Storys, Reels und Beiträge in HD direkt in deiner Galerie.',
-    id: 'Story hilang dalam 24 jam. Simpan Story, Reels, dan Postingan dalam HD langsung ke galeri.',
-    es: 'Las historias desaparecen en 24 horas. Guarda historias, Reels y publicaciones en HD directo en tu galería.',
-    pt: 'Stories somem em 24 horas. Salve Stories, Reels e posts em HD direto na sua galeria.',
-    ar: 'تختفي القصص خلال 24 ساعة. احفظ القصص والريلز والمنشورات بجودة HD مباشرة في معرضك.',
-    fr: 'Les stories disparaissent en 24 heures. Enregistre stories, Reels et publications en HD directement dans ta galerie.',
-    ms: 'Story hilang dalam 24 jam. Simpan Story, Reels dan Siaran dalam HD terus ke galeri anda.',
-    hi: 'Stories 24 घंटे में गायब हो जाती हैं। Stories, Reels और Posts HD में सीधे अपनी गैलरी में सेव करें।',
-    af: 'Stories verdwyn ná 24 uur. Stoor Stories, Reels en plasings in HD direk na jou galery.',
+    en: 'Reels, Stories and Posts — saved in HD.', tr: 'Reels, hikâyeler ve gönderiler — HD kaydedilir.', de: 'Reels, Storys und Beiträge – in HD gespeichert.',
+    id: 'Reels, Story, dan Postingan — tersimpan dalam HD.', es: 'Reels, historias y publicaciones, guardados en HD.', pt: 'Reels, Stories e posts — salvos em HD.',
+    ar: 'الريلز والقصص والمنشورات — تُحفظ بجودة HD.', fr: 'Reels, stories et publications, enregistrés en HD.', ms: 'Reels, Story dan Siaran — disimpan dalam HD.',
+    hi: 'Reels, Stories और Posts — HD में सेव।', af: 'Reels, Stories en plasings — in HD gestoor.',
   },
   ob_ghost_title: {
-    en: 'See their story. *They’ll never know.*', tr: 'Hikâyesini izle. *Asla bilmeyecek.*', de: 'Sieh ihre Story. *Sie merken es nie.*',
-    id: 'Lihat story-nya. *Dia nggak akan tahu.*', es: 'Mira su historia. *Nunca lo sabrán.*', pt: 'Veja o story. *Ninguém vai saber.*',
-    ar: 'شاهد قصتهم. *لن يعرفوا أبدًا.*', fr: 'Regarde sa story. *Personne ne le saura.*', ms: 'Tonton story mereka. *Mereka takkan tahu.*',
-    hi: 'उनकी स्टोरी देखें। *उन्हें कभी पता नहीं चलेगा।*', af: 'Kyk hul storie. *Hulle sal nooit weet nie.*',
+    en: 'Watch stories. *Stay unseen.*', tr: 'Hikâyeleri izle. *Görünmeden.*', de: 'Storys ansehen. *Ungesehen.*',
+    id: 'Lihat story. *Tanpa ketahuan.*', es: 'Mira historias. *Sin que te vean.*', pt: 'Veja stories. *Sem ser visto.*',
+    ar: 'شاهد القصص. *دون أن يراك أحد.*', fr: 'Regarde les stories. *Sans être vu.*', ms: 'Tonton story. *Tanpa dilihat.*',
+    hi: 'स्टोरी देखें। *बिना दिखे।*', af: 'Kyk stories. *Bly ongesien.*',
   },
   ob_ghost_desc: {
-    en: 'Ghost Mode keeps you off their viewer list and hides “Seen” in chats.',
-    tr: 'Hayalet Modu seni izleyenler listesinden uzak tutar ve sohbetlerde “Görüldü”yü gizler.',
-    de: 'Der Geistermodus hält dich aus der Zuschauerliste fern und verbirgt „Gesehen“ in Chats.',
-    id: 'Mode Hantu membuatmu tak muncul di daftar penonton dan menyembunyikan “Dilihat” di chat.',
-    es: 'El modo fantasma te saca de la lista de espectadores y oculta el “Visto” en los chats.',
-    pt: 'O modo fantasma tira você da lista de visualizações e oculta o “Visto” nas conversas.',
-    ar: 'يُبقيك وضع الشبح خارج قائمة المشاهدين ويُخفي “تمت المشاهدة” في المحادثات.',
-    fr: 'Le mode fantôme t’écarte de la liste des spectateurs et masque le « Vu » dans les discussions.',
-    ms: 'Mod Hantu menjauhkan anda dari senarai penonton dan menyembunyikan “Dilihat” dalam sembang.',
-    hi: 'घोस्ट मोड आपको व्यूअर लिस्ट से दूर रखता है और चैट में “Seen” छिपाता है।',
-    af: 'Spookmodus hou jou van hul kykerslys af en versteek “Gesien” in kletse.',
+    en: 'Off their viewer list. No “Seen” in chats.', tr: 'İzleyen listesinde yoksun. Sohbette “Görüldü” yok.', de: 'Nicht in der Zuschauerliste. Kein „Gesehen“ im Chat.',
+    id: 'Tak ada di daftar penonton. Tanpa “Dilihat” di chat.', es: 'Fuera de su lista de vistas. Sin “Visto” en los chats.', pt: 'Fora da lista de visualizações. Sem “Visto” nas conversas.',
+    ar: 'خارج قائمة المشاهدين. بلا “تمت المشاهدة” في المحادثات.', fr: 'Absent de la liste des vues. Pas de « Vu » dans les discussions.', ms: 'Tiada dalam senarai penonton. Tiada “Dilihat” dalam sembang.',
+    hi: 'व्यूअर लिस्ट से बाहर। चैट में “Seen” नहीं।', af: 'Nie op hul kykerslys nie. Geen “Gesien” in kletse nie.',
   },
   ob_unsent_title: {
     en: 'What did they *unsend*?', tr: 'Neyi *geri aldı*?', de: 'Was haben sie *zurückgezogen*?', id: 'Apa yang *mereka tarik*?',
@@ -106,16 +51,10 @@ window.GUIDE_I18N = {
     ms: 'Apa yang *mereka tarik balik*?', hi: 'उन्होंने क्या *अनसेंड* किया?', af: 'Wat het hulle *teruggetrek*?',
   },
   ob_unsent_desc: {
-    en: '{app} keeps a copy the moment they tap Unsend — so you never miss a word.',
-    tr: 'Gönderimi geri aldıkları anda {app} bir kopyasını saklar — tek kelime bile kaçırmazsın.',
-    de: '{app} behält eine Kopie, sobald sie die Nachricht zurückziehen – dir entgeht kein Wort.',
-    id: '{app} menyimpan salinannya saat mereka menariknya — kamu tak akan ketinggalan satu kata pun.',
-    es: '{app} guarda una copia en cuanto la anulan, para que no te pierdas ni una palabra.',
-    pt: 'O {app} guarda uma cópia na hora em que cancelam o envio — você não perde nenhuma palavra.',
-    ar: 'يحتفظ {app} بنسخة لحظة إلغاء الإرسال — فلا تفوتك أي كلمة.', fr: '{app} en garde une copie dès qu’ils la retirent — tu ne rates pas un mot.',
-    ms: '{app} menyimpan salinan sebaik sahaja mereka menarik baliknya — anda takkan terlepas sepatah pun.',
-    hi: 'अनसेंड करते ही {app} एक कॉपी रख लेता है — आप एक शब्द भी नहीं चूकेंगे।',
-    af: '{app} hou ’n kopie sodra hulle dit terugtrek — jy mis nie ’n woord nie.',
+    en: '{app} keeps a copy before it’s gone.', tr: '{app}, silinmeden önce bir kopyasını saklar.', de: '{app} behält eine Kopie, bevor sie weg ist.',
+    id: '{app} menyimpan salinannya sebelum hilang.', es: '{app} guarda una copia antes de que desaparezca.', pt: 'O {app} guarda uma cópia antes que suma.',
+    ar: 'يحتفظ {app} بنسخة قبل أن تختفي.', fr: '{app} en garde une copie avant qu’il disparaisse.', ms: '{app} menyimpan salinan sebelum ia hilang.',
+    hi: '{app} मिटने से पहले एक कॉपी रख लेता है।', af: '{app} hou ’n kopie voor dit weg is.',
   },
   ob_studio_title: {
     en: 'Post stories that *stand out*', tr: '*Göz alıcı* hikâyeler paylaş', de: 'Poste Storys, die *auffallen*',
@@ -124,26 +63,10 @@ window.GUIDE_I18N = {
     hi: 'ऐसी Stories पोस्ट करें जो *सबसे अलग दिखें*', af: 'Plaas stories wat *uitstaan*',
   },
   ob_studio_desc: {
-    en: 'Templates, AI captions and hashtags — ready in seconds.', tr: 'Şablonlar, yapay zekâ açıklamaları ve hashtag’ler — saniyeler içinde hazır.',
-    de: 'Vorlagen, KI-Captions und Hashtags – in Sekunden fertig.', id: 'Template, caption AI, dan hashtag — siap dalam hitungan detik.',
-    es: 'Plantillas, textos con IA y hashtags, listos en segundos.', pt: 'Modelos, legendas com IA e hashtags — prontos em segundos.',
-    ar: 'قوالب وتعليقات بالذكاء الاصطناعي وهاشتاغات — جاهزة في ثوانٍ.', fr: 'Modèles, légendes IA et hashtags — prêts en quelques secondes.',
-    ms: 'Templat, kapsyen AI dan hashtag — siap dalam beberapa saat.', hi: 'टेम्पलेट, AI कैप्शन और हैशटैग — सेकंडों में तैयार।',
-    af: 'Sjablone, KI-byskrifte en hutsmerke — gereed in sekondes.',
-  },
-  ob_private_title: {
-    en: 'Start *free*. Stay private.', tr: '*Ücretsiz* başla. Gizli kal.', de: 'Starte *kostenlos*. Bleib privat.',
-    id: 'Mulai *gratis*. Tetap privat.', es: 'Empieza *gratis*. Con total privacidad.', pt: 'Comece *grátis*. Com total privacidade.',
-    ar: 'ابدأ *مجانًا*. وابقَ بخصوصية تامة.', fr: 'Commence *gratuitement*. En toute confidentialité.', ms: 'Mula *percuma*. Kekal peribadi.',
-    hi: '*मुफ़्त* में शुरू करें। पूरी प्राइवेसी के साथ।', af: 'Begin *gratis*. Bly privaat.',
-  },
-  ob_private_desc: {
-    en: 'Upgrade only if you love it — cancel anytime.', tr: 'Sadece seversen yükselt — dilediğin zaman iptal et.',
-    de: 'Upgrade nur, wenn es dir gefällt – jederzeit kündbar.', id: 'Upgrade hanya kalau kamu suka — batalkan kapan saja.',
-    es: 'Mejora solo si te encanta; cancela cuando quieras.', pt: 'Faça upgrade só se amar — cancele quando quiser.',
-    ar: 'قم بالترقية فقط إن أعجبك — وألغِ في أي وقت.', fr: 'Passe à Premium seulement si tu adores — résiliable à tout moment.',
-    ms: 'Naik taraf hanya jika anda suka — batal bila-bila masa.', hi: 'पसंद आए तभी अपग्रेड करें — कभी भी कैंसल करें।',
-    af: 'Gradeer net op as jy dit liefhet — kanselleer enige tyd.',
+    en: 'Templates and AI captions, in seconds.', tr: 'Şablonlar ve yapay zekâ açıklamaları, saniyeler içinde.', de: 'Vorlagen und KI-Captions – in Sekunden.',
+    id: 'Template dan caption AI, dalam hitungan detik.', es: 'Plantillas y textos con IA, en segundos.', pt: 'Modelos e legendas com IA, em segundos.',
+    ar: 'قوالب وتعليقات بالذكاء الاصطناعي، في ثوانٍ.', fr: 'Modèles et légendes IA, en quelques secondes.', ms: 'Templat dan kapsyen AI, dalam beberapa saat.',
+    hi: 'टेम्पलेट और AI कैप्शन, सेकंडों में।', af: 'Sjablone en KI-byskrifte, in sekondes.',
   },
   ob_templates_title: {
     en: 'Stories that *stand out*', tr: '*Göz alıcı* hikâyeler', de: 'Storys, die *auffallen*', id: 'Story yang *menonjol*',
@@ -178,19 +101,6 @@ window.GUIDE_I18N = {
     ar: 'قصّ وأضف الفلاتر والموسيقى ببضع لمسات.', fr: 'Coupe, ajoute des filtres et de la musique en quelques touches.', ms: 'Potong, tambah penapis dan muzik dengan beberapa ketikan.',
     hi: 'कुछ ही टैप में ट्रिम करें, फ़िल्टर और म्यूज़िक जोड़ें।', af: 'Knip, voeg filters en musiek by met ’n paar tikke.',
   },
-  ob_start_title: {
-    en: 'Start creating *for free*', tr: '*Ücretsiz* üretmeye başla', de: 'Starte *kostenlos*', id: 'Mulai berkreasi *gratis*',
-    es: 'Empieza a crear *gratis*', pt: 'Comece a criar *grátis*', ar: 'ابدأ الإبداع *مجانًا*', fr: 'Commence à créer *gratuitement*',
-    ms: 'Mula berkarya *secara percuma*', hi: '*मुफ़्त में* बनाना शुरू करें', af: 'Begin skep, *gratis*',
-  },
-  ob_start_desc: {
-    en: 'Upgrade anytime for every template and no ads.', tr: 'Tüm şablonlar ve reklamsız kullanım için dilediğin zaman yükselt.',
-    de: 'Upgrade jederzeit für alle Vorlagen und ohne Werbung.', id: 'Upgrade kapan saja untuk semua template tanpa iklan.',
-    es: 'Mejora cuando quieras para tener todas las plantillas y sin anuncios.', pt: 'Faça upgrade quando quiser para ter todos os modelos e nenhum anúncio.',
-    ar: 'قم بالترقية في أي وقت للحصول على كل القوالب وبدون إعلانات.', fr: 'Passe à Premium quand tu veux pour tous les modèles et zéro pub.',
-    ms: 'Naik taraf bila-bila masa untuk semua templat tanpa iklan.', hi: 'सभी टेम्पलेट और बिना विज्ञापन के लिए कभी भी अपग्रेड करें।',
-    af: 'Gradeer enige tyd op vir elke sjabloon en geen advertensies.',
-  },
 
   // ── Inside the scenes ──
   s_saved: {
@@ -203,14 +113,18 @@ window.GUIDE_I18N = {
   },
   s_on: { en: 'On', tr: 'Açık', de: 'An', id: 'Aktif', es: 'Activado', pt: 'Ativado', ar: 'مفعّل', fr: 'Activé', ms: 'Hidup', hi: 'चालू', af: 'Aan' },
   s_off: { en: 'Off', tr: 'Kapalı', de: 'Aus', id: 'Nonaktif', es: 'Desactivado', pt: 'Desativado', ar: 'متوقف', fr: 'Désactivé', ms: 'Mati', hi: 'बंद', af: 'Af' },
-  s_they_see: {
-    en: 'What they see', tr: 'Karşı tarafın gördüğü', de: 'Was sie sehen', id: 'Yang mereka lihat', es: 'Lo que ven', pt: 'O que eles veem',
-    ar: 'ما يرونه', fr: 'Ce qu’ils voient', ms: 'Apa yang mereka lihat', hi: 'उन्हें क्या दिखता है', af: 'Wat hulle sien',
+  s_not_viewer: {
+    en: 'Not in their viewers', tr: 'İzleyenlerde yoksun', de: 'Nicht bei den Zuschauern',
+    id: 'Tak ada di penonton', es: 'No sales en sus vistas', pt: 'Fora das visualizações',
+    ar: 'لست بين المشاهدين', fr: 'Absent des vues', ms: 'Tiada dalam penonton',
+    hi: 'व्यूअर्स में नहीं', af: 'Nie onder kykers nie',
   },
-  s_story: { en: 'Story view', tr: 'Hikâye görüntüleme', de: 'Story-Aufruf', id: 'Lihat story', es: 'Vista de historia', pt: 'Visualização', ar: 'مشاهدة القصة', fr: 'Vue de story', ms: 'Tontonan story', hi: 'स्टोरी व्यू', af: 'Storie-kyk' },
-  s_message: { en: 'Message', tr: 'Mesaj', de: 'Nachricht', id: 'Pesan', es: 'Mensaje', pt: 'Mensagem', ar: 'رسالة', fr: 'Message', ms: 'Mesej', hi: 'मैसेज', af: 'Boodskap' },
-  s_seen: { en: 'Seen', tr: 'Görüldü', de: 'Gesehen', id: 'Dilihat', es: 'Visto', pt: 'Visto', ar: 'تمت المشاهدة', fr: 'Vu', ms: 'Dilihat', hi: 'देखा गया', af: 'Gesien' },
-  s_hidden: { en: 'Hidden', tr: 'Gizli', de: 'Verborgen', id: 'Tersembunyi', es: 'Oculto', pt: 'Oculto', ar: 'مخفي', fr: 'Masqué', ms: 'Tersembunyi', hi: 'छिपा हुआ', af: 'Versteek' },
+  s_reply: {
+    en: 'Send message', tr: 'Mesaj gönder', de: 'Nachricht senden',
+    id: 'Kirim pesan', es: 'Enviar mensaje', pt: 'Enviar mensagem',
+    ar: 'إرسال رسالة', fr: 'Envoyer un message', ms: 'Hantar mesej',
+    hi: 'मैसेज भेजें', af: 'Stuur boodskap',
+  },
   s_active: { en: 'Active now', tr: 'Şu an aktif', de: 'Jetzt aktiv', id: 'Aktif sekarang', es: 'Activa ahora', pt: 'Online agora', ar: 'نشطة الآن', fr: 'En ligne', ms: 'Aktif sekarang', hi: 'अभी एक्टिव', af: 'Nou aktief' },
   s_msg1: {
     en: 'Did you see my story?', tr: 'Hikâyemi gördün mü?', de: 'Hast du meine Story gesehen?', id: 'Udah lihat story aku?', es: '¿Viste mi historia?', pt: 'Viu meu story?',
@@ -249,30 +163,15 @@ window.GUIDE_I18N = {
   s_music: { en: 'Music', tr: 'Müzik', de: 'Musik', id: 'Musik', es: 'Música', pt: 'Música', ar: 'موسيقى', fr: 'Musique', ms: 'Muzik', hi: 'म्यूज़िक', af: 'Musiek' },
 
   // ── The promises ── Keep every one true of the app.
-  p_signin: {
-    en: 'Sign in on Instagram’s own page', tr: 'Instagram’ın kendi sayfasında giriş yap', de: 'Anmeldung auf Instagrams eigener Seite',
-    id: 'Masuk di halaman resmi Instagram', es: 'Inicia sesión en la página oficial de Instagram', pt: 'Entre pela página oficial do Instagram',
-    ar: 'سجّل الدخول من صفحة Instagram الرسمية', fr: 'Connexion sur la page officielle d’Instagram', ms: 'Log masuk di halaman rasmi Instagram',
-    hi: 'Instagram के अपने पेज पर साइन इन करें', af: 'Meld aan op Instagram se eie bladsy',
-  },
   p_local: {
     en: 'Your saves stay on your phone', tr: 'Kaydettiklerin telefonunda kalır', de: 'Deine Downloads bleiben auf deinem Handy', id: 'Simpananmu tetap di ponselmu',
     es: 'Lo que guardas se queda en tu teléfono', pt: 'O que você salva fica no seu celular', ar: 'ما تحفظه يبقى على هاتفك', fr: 'Tes enregistrements restent sur ton téléphone',
     ms: 'Simpanan anda kekal di telefon anda', hi: 'आपकी सेव की गई चीज़ें आपके फ़ोन में ही रहती हैं', af: 'Wat jy stoor, bly op jou foon',
   },
-  p_cancel: {
-    en: 'Cancel Premium anytime', tr: 'Premium’u dilediğin zaman iptal et', de: 'Premium jederzeit kündbar', id: 'Batalkan Premium kapan saja',
-    es: 'Cancela Premium cuando quieras', pt: 'Cancele o Premium quando quiser', ar: 'ألغِ بريميوم في أي وقت', fr: 'Premium résiliable à tout moment',
-    ms: 'Batalkan Premium bila-bila masa', hi: 'प्रीमियम कभी भी रद्द करें', af: 'Kanselleer Premium enige tyd',
-  },
   p_drafts: {
     en: 'Your drafts stay on your phone', tr: 'Taslakların telefonunda kalır', de: 'Deine Entwürfe bleiben auf deinem Handy', id: 'Drafmu tetap di ponselmu',
     es: 'Tus borradores se quedan en tu teléfono', pt: 'Seus rascunhos ficam no seu celular', ar: 'مسوداتك تبقى على هاتفك', fr: 'Tes brouillons restent sur ton téléphone',
     ms: 'Draf anda kekal di telefon anda', hi: 'आपके ड्राफ़्ट आपके फ़ोन में ही रहते हैं', af: 'Jou konsepte bly op jou foon',
-  },
-  p_adfree: {
-    en: 'No ads with Premium', tr: 'Premium ile reklam yok', de: 'Keine Werbung mit Premium', id: 'Tanpa iklan dengan Premium', es: 'Sin anuncios con Premium',
-    pt: 'Sem anúncios com o Premium', ar: 'بلا إعلانات مع بريميوم', fr: 'Zéro pub avec Premium', ms: 'Tiada iklan dengan Premium', hi: 'प्रीमियम के साथ कोई विज्ञापन नहीं', af: 'Geen advertensies met Premium',
   },
 
   // ── Under the button ──
