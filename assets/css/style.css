@@ -167,6 +167,9 @@ svg { display: block; }
   height: 100%;
   scroll-snap-align: center;
   scroll-snap-stop: always;
+  /* Each page lays out and paints on its own, so one changing as it lands
+     does not make the browser redo its neighbours. */
+  contain: layout paint;
 }
 
 .page__inner {

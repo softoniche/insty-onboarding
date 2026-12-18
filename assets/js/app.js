@@ -490,19 +490,67 @@
     return nearest;
   }
 
+  // ── Sliding ──────────────────────────────────────────────────────────────
+
+  // A tap slides the page in itself, quick and easing out, instead of handing
+  // it to the browser's smooth scroll — whose pace each engine picks, and on
+  // Android drifts. Snapping is off while it runs (a snapping track would jump
+  // back to the nearest page on every frame) and on again when it lands.
+  var SLIDE_MS = 320;
+  var slide = null; // { to, frame } while one runs
+  var aim = 0; // the page a slide is headed for, or the one on screen
+
+  function easeOut(t) {
+    return 1 - Math.pow(1 - t, 3);
+  }
+
+  function stopSlide() {
+    if (!slide) return;
+    window.cancelAnimationFrame(slide.frame);
+    slide = null;
+    track.style.scrollSnapType = '';
+  }
+
   /**
    * Brings a page to the middle. Measured on screen rather than in
    * scrollLeft, which counts backwards in Arabic — differently in each engine.
    */
   function showPage(i, instant) {
-    var target = pages()[Math.max(0, Math.min(i, pages().length - 1))];
+    var to = Math.max(0, Math.min(i, pages().length - 1));
+    var target = pages()[to];
     if (!target) return;
+    stopSlide();
     var box = track.getBoundingClientRect();
     var rect = target.getBoundingClientRect();
     var distance = rect.left + rect.width / 2 - (box.left + box.width / 2);
-    if (!instant && 'scrollBehavior' in document.documentElement.style) track.scrollBy({ left: distance, behavior: 'smooth' });
-    else track.scrollLeft += distance;
+    aim = to;
+    // The dots and the button answer the tap at once; the page follows.
+    drawDots(to);
+    if (instant || reducedMotion || Math.abs(distance) < 1) {
+      track.scrollLeft += distance;
+      onSettled();
+      return;
+    }
+    var from = track.scrollLeft;
+    var started = null;
+    track.style.scrollSnapType = 'none';
+    slide = { to: to, frame: 0 };
+    var step = function (now) {
+      if (started === null) started = now;
+      var t = Math.min(1, (now - started) / SLIDE_MS);
+      track.scrollLeft = from + distance * easeOut(t);
+      if (t < 1) {
+        slide.frame = window.requestAnimationFrame(step);
+        return;
+      }
+      stopSlide();
+      onSettled();
+    };
+    slide.frame = window.requestAnimationFrame(step);
   }
+
+  // A finger on the track takes over from a slide still running.
+  track.addEventListener('touchstart', stopSlide, { passive: true });
 
   function isLast() {
     return index === PAGES.length - 1;
@@ -515,13 +563,20 @@
     pay: function () { return icon('lock') + '<span>' + text('f_pay', { store: platform === 'ios' ? 'App Store' : 'Google Play' }) + '</span>'; },
   };
 
+  /** The dots, the button and the line under it, for page [at]. Cheap: runs on the tap. */
+  function drawDots(at) {
+    var all = dots.children;
+    for (var j = 0; j < all.length; j++) all[j].classList.toggle('is-active', j === at);
+    var last = at === PAGES.length - 1;
+    ctaLabel.textContent = last ? t('get_started') : t('continue');
+    var note = last ? (full ? 'disclaimer' : 'pay') : full ? 'local' : 'drafts';
+    footnote.innerHTML = NOTES[note]();
+  }
+
+  /** Everything that follows from the page on screen. Runs once it has landed. */
   function drawChrome() {
     for (var i = 0; i < pages().length; i++) pages()[i].classList.toggle('is-active', i === index);
-    var all = dots.children;
-    for (var j = 0; j < all.length; j++) all[j].classList.toggle('is-active', j === index);
-    ctaLabel.textContent = isLast() ? t('get_started') : t('continue');
-    var note = isLast() ? (full ? 'disclaimer' : 'pay') : full ? 'local' : 'drafts';
-    footnote.innerHTML = NOTES[note]();
+    drawDots(index);
 
     // The scene arriving plays from its first beat.
     var el = pages()[index].querySelector('.scene');
@@ -529,26 +584,34 @@
   }
 
   function onSettled() {
+    if (slide) return;
     var now = currentPage();
+    aim = now;
     if (now === index) return;
     index = now;
     drawChrome();
     Bridge.post({ type: 'page', index: index, last: false, total: PAGES.length });
   }
 
-  var queued = false;
+  // The page is marked once the track comes to rest, never mid-slide:
+  // lighting up the next page, starting its scene and messaging the app all
+  // at once halfway through is what made the slide stutter. `scrollend` where
+  // the engine has it; otherwise a moment without scrolling.
+  var settle = 0;
+  function settled() {
+    window.clearTimeout(settle);
+    onSettled();
+  }
   track.addEventListener(
     'scroll',
     function () {
-      if (queued) return;
-      queued = true;
-      requestAnimationFrame(function () {
-        queued = false;
-        onSettled();
-      });
+      if (slide) return;
+      window.clearTimeout(settle);
+      settle = window.setTimeout(settled, 120);
     },
     { passive: true }
   );
+  if ('onscrollend' in window) track.addEventListener('scrollend', settled, { passive: true });
 
   // Only the page on screen plays, so a scene is always seen from its start.
   if (!reducedMotion) {
@@ -570,8 +633,10 @@
   }
 
   cta.addEventListener('click', function () {
-    if (isLast()) finish();
-    else showPage(index + 1);
+    // Taps faster than the slide go on from where it is headed. Still sliding
+    // onto the last page, a tap waits for it to land rather than finishing.
+    if (aim < PAGES.length - 1) showPage(aim + 1);
+    else if (!slide && isLast()) finish();
   });
 
   dots.addEventListener('click', function (event) {
@@ -582,8 +647,8 @@
   document.addEventListener('keydown', function (event) {
     var forward = isRtl ? 'ArrowLeft' : 'ArrowRight';
     var back = isRtl ? 'ArrowRight' : 'ArrowLeft';
-    if (event.key === forward) showPage(index + 1);
-    else if (event.key === back) showPage(index - 1);
+    if (event.key === forward) showPage(aim + 1);
+    else if (event.key === back) showPage(aim - 1);
   });
 
   // ── What Flutter can call ────────────────────────────────────────────────
@@ -591,8 +656,8 @@
   window.Guide = {
     /** The system back gesture: one page back, or false at the first. */
     previous: function () {
-      if (index === 0) return false;
-      showPage(index - 1);
+      if (aim === 0) return false;
+      showPage(aim - 1);
       return true;
     },
     setTheme: applyTheme,
